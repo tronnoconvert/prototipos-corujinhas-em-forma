@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Corujinhas em Forma, protótipo no celular</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Corujinhas">
+<meta name="theme-color" content="#F6F5F1">
+<meta name="robots" content="noindex">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit}
+input::placeholder,textarea::placeholder{color:inherit;opacity:.6}
+.scroll::-webkit-scrollbar{display:none}
+.scroll{scrollbar-width:none}
+.col > *{flex-shrink:0}
+.row > *{flex-shrink:0}
+.cel-raiz{container-type:inline-size}
+.cel-cheio{display:none}
+@container (max-width: 520px){
+ .cel-moldura,.cel-nota{display:none !important}
+ .cel-fundo{padding:0 !important;min-height:0 !important;gap:0 !important;background:#F2F1EC !important}
+ .cel-cheio > .sc-host, .cel-cheio > .sc-host > div{width:100% !important;height:100% !important}
+ .cel-cheio{display:block;position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#F2F1EC}
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){.vidro .glass{background:#121b2e !important}.vidro-claro .glass{background:#FFFFFF !important}}
+</style>
+</helmet>
+<div class="cel-raiz"><div class="cel-fundo" style="min-height: 1000px; box-sizing: border-box; padding: 48px 16px 64px; background: linear-gradient(160deg, #EEF2E8 0%, #F6F2EC 50%, #F7E9E9 100%); display: flex; flex-direction: column; align-items: center; gap: 18px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+<p class="cel-nota" style="margin: 0; max-width: 400px; text-align: center; font-size: 14px; line-height: 1.5; color: #586274">Corujinhas em Forma: vidro claro, stories e comunidade. Toque nas telas para navegar.</p>
+<div class="cel-moldura" style="position: relative; width: 412px; height: 866px; padding: 11px; box-sizing: border-box; border-radius: 60px; background: #121212; box-shadow: 0 0 0 2px #2A2A2A, 0 40px 80px -30px rgba(23,35,58,0.45), 0 12px 30px -12px rgba(23,35,58,0.25); flex-shrink: 0">
+<div style="width: 390px; height: 844px; border-radius: 49px; overflow: hidden; position: relative; background: #F2F1EC">
+<dc-import name="App" barra-status="{{true}}" hint-size="390px,844px"></dc-import>
+<span aria-hidden="true" style="position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 122px; height: 35px; border-radius: 18px; background: #050505; z-index: 100; pointer-events: none"></span>
+</div>
+</div>
+<div class="cel-cheio"><dc-import name="App" hint-size="390px,844px"></dc-import></div>
+<p class="cel-nota" style="margin: 0; text-align: center; font-size: 12px; color: #586274">Nomes e dados fictícios. Protótipo: nada é salvo.</p>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
