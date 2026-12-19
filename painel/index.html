@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="Painel">
 <meta name="theme-color" content="#F6F5F1">
 <meta name="robots" content="noindex">
-<script>(function(){var v="1797702146";var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==="string"&&/\.dc\.html$/.test(u.split("?")[0])){u=u.split("?")[0]+"?v="+v;o=Object.assign({},o||{},{cache:"no-store"});}}catch(e){}return f.call(this,u,o);};})();</script>
-<script src="./support.js?v=1797702146"></script>
+<script>(function(){var v="1797703032";var f=window.fetch;window.fetch=function(u,o){try{if(typeof u==="string"&&/\.dc\.html$/.test(u.split("?")[0])){u=u.split("?")[0]+"?v="+v;o=Object.assign({},o||{},{cache:"no-store"});}}catch(e){}return f.call(this,u,o);};})();</script>
+<script src="./support.js?v=1797703032"></script>
 </head>
 <body>
 <x-dc>
@@ -536,7 +536,7 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 <section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17233A">Abrir vaga</h2>
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868">ESPECIALIDADE</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{vg.esps}}" as="x" hint-placeholder-count="3"><button onClick="{{x.pick}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid; font-size: 14px; font-weight: 600; background: {{x.bg}}; color: {{x.fg}}; border-color: {{x.bd}}">{{x.l}}</button></sc-for></div>
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868">ESPECIALIDADE</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{vg.esps}}" as="x" hint-placeholder-count="6"><button onClick="{{x.pick}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid; font-size: 14px; font-weight: 600; background: {{x.bg}}; color: {{x.fg}}; border-color: {{x.bd}}">{{x.l}}</button></sc-for><sc-if value="{{vg.espBotao}}" hint-placeholder-val="{{true}}"><button onClick="{{vg.espAbrir}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid; font-size: 14px; font-weight: 600; background: transparent; color: #1F4E8C; border-color: #1F4E8C; border-style: dashed; display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 5v14M5 12h14"></path></svg>Criar outra especialidade</button></sc-if></div><sc-if value="{{vg.espAdd}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 8px; border: 1.5px dashed #1F4E8C; border-radius: 14px; padding: 12px"><label for="vespnova" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868">NOME DA NOVA ESPECIALIDADE</label><input id="vespnova" value="{{vg.espNova}}" onChange="{{vg.onEspNova}}" maxlength="40" placeholder="Ex.: Fonoaudiologia" style="height: 46px; border-radius: 12px; border: 1px solid rgba(23,35,58,0.18); padding: 0 14px; font: inherit; font-size: 15px; color: #17233A; background: #FFFFFF; box-sizing: border-box; min-width: 0; outline-color: #2F6DB5"><sc-if value="{{vg.espTemErro}}" hint-placeholder-val="{{false}}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #A12D41">{{vg.espErro}}</span></sc-if><span style="font-size: 12px; color: #4E5868">Ela também aparece em Cadastros de apoio e nos avisos de vaga do app.</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><button onClick="{{vg.espSalvar}}" style="height: 42px; padding: 0 18px; border-radius: 21px; background: #17233A; color: #FFFFFF; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap">Criar e escolher</button><button onClick="{{vg.espCancelar}}" style="height: 42px; padding: 0 16px; border-radius: 21px; background: #FFFFFF; color: #17233A; border: 1px solid rgba(23,35,58,0.18); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap">Cancelar</button></div></div></sc-if>
 <label for="vprof" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868">PROFISSIONAL</label><input id="vprof" value="{{vg.prof}}" onChange="{{vg.onProf}}" maxlength="60" style="height: 46px; border-radius: 12px; border: 1px solid rgba(23,35,58,0.18); padding: 0 14px; font: inherit; font-size: 15px; color: #17233A; background: #FFFFFF; box-sizing: border-box; min-width: 0; outline-color: #2F6DB5">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868">DIA E HORA</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{vg.datas}}" as="x" hint-placeholder-count="3"><button onClick="{{x.pick}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid; font-size: 14px; font-weight: 600; background: {{x.bg}}; color: {{x.fg}}; border-color: {{x.bd}}">{{x.l}}</button></sc-for></div>
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868">UNIDADE</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{vg.locais}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid; font-size: 14px; font-weight: 600; background: {{x.bg}}; color: {{x.fg}}; border-color: {{x.bd}}">{{x.l}}</button></sc-for></div>
@@ -552,7 +552,7 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 </div>
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868; padding-top: 6px">E FICA NO TOPO DO INÍCIO DO APP</span>
 <div style="background: #F3F1EC; border-radius: 20px; padding: 12px"><div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #3F5C30; display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 4px; background: #3F7F2E"></span>VAGA ABERTA</span><div style="display: flex; align-items: center; gap: 10px"><div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-size: 16px">{{vg.esp}}</b><span style="font-size: 12px; color: #4E5868">{{vg.info}}</span></div><span style="height: 36px; padding: 0 14px; border-radius: 18px; background: #F2A2AB; font-size: 13px; font-weight: 700; display: flex; align-items: center; white-space: nowrap">Quero a vaga</span></div></div></div>
-<span style="font-size: 12px; color: #4E5868; line-height: 1.5">O cartão fica no topo do Início de todo mundo enquanto houver vaga aberta e some quando a vaga é preenchida. A notificação chega para quem instalou o app na tela inicial e permitiu notificações. No iPhone, só depois de instalar pelo Safari ("Adicionar à Tela de Início").</span>
+<span style="font-size: 12px; color: #4E5868; line-height: 1.5">O cartão fica no topo do Início de todo mundo enquanto houver vaga aberta e some quando a vaga é preenchida. A notificação chega para quem baixou o app (App Store ou Play Store) e permitiu notificações.</span>
 </div>
 </div>
 <section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -1032,7 +1032,7 @@ const AJUDA={resultados:['Todos os números são de exemplo no protótipo.','Toq
   moderacao:['O número no menu mostra o que ainda espera a equipe.','Toda ação mostra "Desfazer" por alguns segundos.','Avisos em particular nunca mostram quem avisou.'],
   participantes:['Forma de entrada: cadastro aberto ou só com código. Vale na hora para quem for se cadastrar.','O diário de alguém só abre se a pessoa autorizar pelo app.'],
   editor:['Toque num texto do celular ou no campo da lista para editar.','O número no menu mostra alterações não publicadas. Nada vai ao ar sem Publicar.','Desfazer volta tudo ao que está no ar.'],
-  vagas:['Escolha a especialidade, o dia e quem recebe o aviso.','O aviso chega no celular de quem instalou o app e permitiu notificações.','Antes de avisar, o painel mostra quantos celulares vão receber e pede confirmação.']};
+  vagas:['Escolha a especialidade, o dia e quem recebe o aviso.','O aviso chega no celular de quem baixou o app (App Store ou Play Store) e permitiu notificações.','Antes de avisar, o painel mostra quantos celulares vão receber e pede confirmação.']};
 const FEED0=[{id:'f1',txt:'Semana do sono começa segunda. A primeira aula libera às 8h.',tema:'Rotina',st:'Fixado',quando:'hoje, 08:10',curt:64,com:9},{id:'f2',txt:'Receita da semana: marmita de frango com legumes em 25 minutos.',tema:'Receitas',st:'Publicado',quando:'ontem, 17:30',curt:112,com:21},{id:'f3',txt:'Live de quinta, 19h: como montar o prato sem balança.',tema:'Meu prato',st:'Agendado',quando:'qui, 18/12 · 09:00',curt:0,com:0}];
 const TEMAS0=[['Meu prato',54,true],['Treino',41,true],['Rotina',18,true],['Vitórias',9,true],['Receitas',6,true],['Dúvidas',0,false]].map(([n,q,on])=>({n,q,on}));
 const STEQ0=[{id:'s1',tit:'Semana do sono: vai participar?',tipo:'Enquete',ha:'há 2 h',viram:214,resta:'22 h'},{id:'s2',tit:'Bastidores: gravação da aula de marmitas',tipo:'Foto',ha:'há 9 h',viram:388,resta:'15 h'}];
@@ -1059,7 +1059,7 @@ const NEUTROS=['Você tem uma novidade no app','A equipe mandou um recado','Tem 
 const MARCOS0=[[7,'{nome} completou 7 dias seguidos registrando',true],[30,'{nome} completou 30 dias seguidos registrando',true],[60,'{nome} chegou a 60 dias seguidos. Que constância!',true],[100,'{nome} chegou a 100 dias seguidos!',false]].map(([d,txt,on])=>({d,txt,on}));
 const FRASES0=['Bora juntas hoje?','Já registrei, e você?','Orgulho da sua semana!','Um dia de cada vez.'];
 const PARES0=[['Ana Costa','Bianca Lopes','desde 02/12'],['Marcos Pereira','João Silva','desde 20/11'],['Rita Gomes','Mateus Souza','desde 12/12']].map(([a,b,d],i)=>({id:'d'+i,a,b,d}));
-const CAD0={Especialidades:['Nutrição','Psicologia','Educação Física'],Unidades:['Shopping do Vale','Horto','Coronel Fabriciano','On-line'],'Canais de mensagem':['Nutrição','Psicologia','Educação Física']};
+const CAD0={Especialidades:['Nutrição','Psicologia','Pediatria','Odontologia','Neuropsicologia','Endocrinologia'],Unidades:['Shopping do Vale','Horto','Coronel Fabriciano','On-line'],'Canais de mensagem':['Nutrição','Psicologia','Educação Física']};
 const NOVO_ESTADO2={papel:'adm',aulas:AULAS0,auTit:'',auMod:'Primeiros passos',auTipo:'Vídeo',auSaude:true,auErro:'',lives:LIVES0,lvTit:'',lvQuando:'Qui, 08/01 · 19h00',lvErro:'',lemb:LEMB0,neutro:0,marcos:MARCOS0,boasV:true,duplasOn:true,frases:FRASES0,frNova:'',frErro:'',pares:PARES0,cad:CAD0,cadAba:'Especialidades',cadNovo:'',cadErro:''};
 const SAUDE=/(peso|kg|quilo|remédio|remedio|dieta|exame|glicose|press[aã]o|diagn)/i;
 
@@ -1069,7 +1069,7 @@ class Component extends DCLogic {
     coms:COMS0, novo:false, nTit:'', nTxt:'', nCanal:true, nTopo:true, nPush:false, nPub:'Todos', nQuando:'Agora',
     desSt:'ativo', confEnc:false, novoDes:false, dNome:'', dDesc:'', dIc:'water', dDur:7, dMeta:'400', dIni:'Segunda, 22/12', proximos:[],
     modAba:'aguardando', feitos:{}, resp:{}, abreResp:null,
-    vEsp:'Nutrição', vProf:'Dra. Carla Nogueira', vData:'Sex, 19/12 · 14h30', vLocal:'Shopping do Vale', vQuem:'todos', vagasAb:[{id:'v1',esp:'Psicologia',info:'Qui, 18/12 · 10h00 · Unidade Horto',ped:3,st:'Aberta'}], entrada:'aberto', codigo:'', codVal:'30 dias', codUso:'Até 50 pessoas', busca:'', convEmail:'' };
+    vEsp:'Nutrição', vProf:'Dra. Carla Nogueira', vData:'Sex, 19/12 · 14h30', vLocal:'Shopping do Vale', vQuem:'todos', vEspAdd:false, vEspNova:'', vEspErro:'', vagasAb:[{id:'v1',esp:'Psicologia',info:'Qui, 18/12 · 10h00 · Unidade Horto',ped:3,st:'Aberta'}], entrada:'aberto', codigo:'', codVal:'30 dias', codUso:'Até 50 pessoas', busca:'', convEmail:'' };
   componentDidMount(){ this._kd=(e)=>{const t=(document.activeElement||{}).tagName;if(t==='INPUT'||t==='TEXTAREA')return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const O=['a','b','c'];const VM={'B · Abas no topo':'b','C · Central de tarefas':'c'};const cur=this.state.variante||VM[(this.props||{}).estrutura]||'a';const i=O.indexOf(cur);this.setState({variante:O[(i+(e.key==='ArrowRight'?1:-1)+3)%3],area:null,hov:null});}};  }
   componentWillUnmount(){ if(typeof window!=='undefined'&&this._kd)window.removeEventListener('keydown',this._kd); }
   componentDidUpdate(){ const a=this.state.area||''; if(this._ua!==undefined&&this._ua!==a&&this._topo&&this._topo.scrollIntoView){try{this._topo.scrollIntoView({block:'start'});}catch(e){}} this._ua=a; }
@@ -1357,13 +1357,24 @@ class Component extends DCLogic {
     // ---------- vagas ----------
     const ALC={interessados:118,todos:312};
     const un=(s.vLocal==='On-line'?'':'Unidade ')+s.vLocal;
-    const vg={esps:['Nutrição','Psicologia','Educação Física'].map(v=>({l:v,...chk(s.vEsp===v),pick:()=>this.setState({vEsp:v,confVaga:false})})),
+    const vg={esps:(s.cad.Especialidades||[]).map(v=>({l:v,...chk(s.vEsp===v),pick:()=>this.setState({vEsp:v,confVaga:false})})),
+      espAdd:!!s.vEspAdd, espBotao:!s.vEspAdd, espNova:s.vEspNova, espErro:s.vEspErro, espTemErro:!!s.vEspErro,
+      espAbrir:()=>this.setState({vEspAdd:true,vEspNova:'',vEspErro:''}),
+      espCancelar:()=>this.setState({vEspAdd:false,vEspNova:'',vEspErro:''}),
+      onEspNova:(e)=>this.setState({vEspNova:String(e.target.value||'').slice(0,40),vEspErro:''}),
+      espSalvar:()=>{const t=this.state;const x=t.vEspNova.trim().replace(/\s+/g,' ');const L=t.cad.Especialidades||[];
+        if(x.length<3)return this.setState({vEspErro:'Digite o nome da especialidade (pelo menos 3 letras).'});
+        if(!/^[A-Za-zÀ-ÿ .\-]+$/.test(x))return this.setState({vEspErro:'Use só letras no nome da especialidade.'});
+        if(L.some(n=>n.toLowerCase()===x.toLowerCase()))return this.setState({vEspErro:'Essa especialidade já existe. Toque nela acima.'});
+        const nome=x.charAt(0).toUpperCase()+x.slice(1);
+        this.setState({cad:{...t.cad,Especialidades:L.concat([nome])},vEsp:nome,vEspAdd:false,vEspNova:'',vEspErro:'',confVaga:false});
+        this.log('Criou especialidade',nome,'conteudo');this.aviso('Especialidade "'+nome+'" criada e escolhida para esta vaga.');},
       datas:['Sex, 19/12 · 14h30','Seg, 22/12 · 09h00','Ter, 23/12 · 16h00'].map(v=>({l:v,...chk(s.vData===v),pick:()=>this.setState({vData:v,confVaga:false})})),
       locais:(s.cad.Unidades||[]).map(v=>({l:v,...chk(s.vLocal===v),pick:()=>this.setState({vLocal:v,confVaga:false})})),
       quem:[['todos','Todos que têm o app ('+ALC.todos+' celulares)'],['interessados','Só quem pediu aviso de '+s.vEsp+' ('+ALC.interessados+')']].map(([k,l])=>({l,...chk(s.vQuem===k),pick:()=>this.setState({vQuem:k,confVaga:false})})),
       prof:s.vProf, onProf:(e)=>this.setState({vProf:e.target.value.slice(0,60)}),
       esp:s.vEsp, info:s.vData.replace(' · ',', ')+' · '+un,
-      pushTit:'Vaga aberta com a '+s.vEsp, pushTxt:un+' · '+s.vData.replace(' · ',', ')+'. Toque para pedir a vaga.',
+      pushTit:'Vaga aberta: '+s.vEsp, pushTxt:un+' · '+s.vData.replace(' · ',', ')+'. Toque para pedir a vaga.',
       lista:s.vagasAb.map(v=>({...v,stBg:v.st==='Aberta'?'#E6F2E1':'#EEEEEE',stFg:v.st==='Aberta'?'#2E5F22':'#4E5868',aberta:v.st==='Aberta',pedTxt:v.ped+(v.ped===1?' pedido':' pedidos')+' em ordem de chegada',
         confirmar:()=>{this.setState({vagasAb:this.state.vagasAb.map(x=>x.id===v.id?{...x,st:'Preenchida'}:x)});this.aviso('Vaga confirmada para a 1ª pessoa da fila. As outras recebem aviso de que a vaga foi preenchida.');}})),
       conf:!!s.confVaga, confTxt:'Vai chegar um aviso agora em '+ALC[s.vQuem]+' celulares, com a unidade '+s.vLocal+'. Confira dia, hora e unidade antes.', abrirTxt:s.confVaga?'Sim, abrir e avisar':'Abrir vaga e avisar', voltar:()=>this.setState({confVaga:false}),
