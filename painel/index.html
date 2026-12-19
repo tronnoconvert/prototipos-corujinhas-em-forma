@@ -177,6 +177,22 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 </div>
 </section>
 
+<section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: stretch">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17233A">Consultas geradas pelo app</h2><span style="font-size: 13px; color: #4E5868; line-height: 1.5">Marcadas por quem pediu a vaga pelo app, {{des0.perTxt}}.</span></div>
+<sc-for list="{{des0.cons.kp}}" as="k" hint-placeholder-count="3"><div style="display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(23,35,58,0.08)"><b style="font-size: 28px; letter-spacing: -0.02em; color: #A63D52; min-width: 76px">{{k.v}}</b><span style="font-size: 14px; color: #17233A">{{k.l}}</span></div></sc-for>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: #4E5868">CONSULTAS PELO APP POR MÊS</span>
+<div onMouseLeave="{{sairHov}}" role="img" aria-label="Consultas marcadas pelo app por mês, de junho a novembro" style="display: flex; align-items: flex-end; gap: 10px; height: 160px; border-bottom: 1px solid rgba(23,35,58,0.18)">
+<sc-for list="{{des0.cons.barras}}" as="c" hint-placeholder-count="6"><div onMouseEnter="{{c.go}}" onClick="{{c.go}}" style="flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px"><span style="font-size: 12px; font-weight: 700">{{c.v}}</span><div style="width: 100%; max-width: 40px; height: {{c.h}}; max-height: 130px; background: {{c.cor}}; border-radius: 4px 4px 0 0; box-shadow: 0 0 0 2px {{c.ring}}"></div></div></sc-for>
+</div>
+<div style="display: flex; gap: 10px"><sc-for list="{{des0.cons.barras}}" as="c" hint-placeholder-count="6"><span style="flex: 1 1 0; min-width: 0; text-align: center; font-size: 12px; color: #4E5868">{{c.l}}</span></sc-for></div>
+<div style="min-height: 20px; font-size: 13px; color: #17233A; line-height: 1.5"><sc-if value="{{des0.cons.hc.on}}" hint-placeholder-val="{{false}}"><b>{{des0.cons.hc.lab}}</b>: {{des0.cons.hc.val}}</sc-if></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{des0.cons.unidades}}" as="u" hint-placeholder-count="4"><span style="padding: 6px 12px; border-radius: 15px; background: #FBE4E7; color: #17233A; font-size: 13px">{{u.u}} <b>{{u.v}}</b></span></sc-for></div>
+</div>
+</section>
+
 <div class="cards" style="display: grid; gap: 16px">
 
 <section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 10px">
@@ -202,7 +218,7 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 <section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17233A">Uso do plano</h2><span style="font-size: 13px; color: #4E5868; line-height: 1.5">{{des0.plano.txt}}</span></div>
 <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 34px; font-weight: 800">{{des0.plano.pct}}</span><span style="font-size: 14px; color: #4E5868">do limite</span></div>
-<div role="img" aria-label="Uso do plano: {{des0.plano.pct}}" style="height: 14px; border-radius: 7px; background: #E4EDF8"><div style="width: {{des0.plano.w}}; height: 14px; border-radius: 7px; background: #2F6DB5"></div></div>
+<div role="img" aria-label="Uso do plano: {{des0.plano.pct}}" style="height: 14px; border-radius: 7px; background: #E6F2E1"><div style="width: {{des0.plano.w}}; height: 14px; border-radius: 7px; background: #4F8F40"></div></div>
 <sc-if value="{{des0.plano.alerta}}" hint-placeholder-val="{{true}}"><div role="alert" style="display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid #1F4E8C; color: #1F4E8C; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"></path></svg><span><b>Acima de 90% do plano.</b> Se passar de 500 pessoas ativas, quem entrar ainda usa normalmente, e o plano precisa ser ajustado no próximo mês.</span></div></sc-if>
 <span style="font-size: 13px; color: #4E5868">{{des0.plano.conv}}</span>
 </section>
@@ -214,9 +230,9 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="position: relative; height: 180px">
 <sc-for list="{{des0.vt.ticks}}" as="t" hint-placeholder-count="5"><div style="position: absolute; left: 0; right: 0; top: {{t.top}}; border-top: 1px solid rgba(23,35,58,0.08)"></div></sc-for>
-<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path d="{{des0.vt.path}}" fill="none" stroke="#1F4E8C" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></svg>
-<sc-for list="{{des0.vt.dots}}" as="d" hint-placeholder-count="4"><span style="position: absolute; left: {{d.left}}; top: {{d.top}}; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 4px; background: #1F4E8C; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-for>
-<sc-if value="{{des0.hw.on}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 0; bottom: 0; left: {{des0.hw.x}}; border-left: 1px solid rgba(23,35,58,0.35)"></div><span style="position: absolute; left: {{des0.hw.x}}; top: {{des0.hw.y}}; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 5px; background: #1F4E8C; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-if>
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path d="{{des0.vt.path}}" fill="none" stroke="#D9566F" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></svg>
+<sc-for list="{{des0.vt.dots}}" as="d" hint-placeholder-count="4"><span style="position: absolute; left: {{d.left}}; top: {{d.top}}; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 4px; background: #D9566F; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-for>
+<sc-if value="{{des0.hw.on}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 0; bottom: 0; left: {{des0.hw.x}}; border-left: 1px solid rgba(23,35,58,0.35)"></div><span style="position: absolute; left: {{des0.hw.x}}; top: {{des0.hw.y}}; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 5px; background: #D9566F; box-shadow: 0 0 0 2px #FFFFFF"></span></sc-if>
 <sc-for list="{{des0.vt.hits}}" as="h" hint-placeholder-count="4"><div onMouseEnter="{{h.go}}" onClick="{{h.go}}" style="position: absolute; top: 0; bottom: 0; left: {{h.left}}; width: {{h.w}}"></div></sc-for>
 <sc-if value="{{des0.hw.on}}" hint-placeholder-val="{{false}}"><div style="position: absolute; top: 0; transform: translateX(-50%); background: #17233A; color: #FFFFFF; border-radius: 10px; padding: 8px 12px; pointer-events: none; display: flex; flex-direction: column; gap: 2px; white-space: nowrap; box-shadow: 0 6px 16px rgba(23,35,58,0.2); z-index: 3; left: {{des0.hw.left}}; transform: {{des0.hw.tr}}; top: auto; bottom: 4px"><span style="font-size: 12px; color: rgba(255,255,255,0.75)">{{des0.hw.lab}}</span><span style="font-size: 13px; font-weight: 700; white-space: normal; max-width: 210px">{{des0.hw.val}}</span></div></sc-if>
 </div>
@@ -227,7 +243,7 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 <section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17233A">Funções mais usadas</h2><span style="font-size: 13px; color: #4E5868; line-height: 1.5">Quantas vezes cada parte do app foi usada {{des0.perTxt}}.</span></div>
 <div onMouseLeave="{{sairHov}}" style="display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{des0.funcoes}}" as="a" hint-placeholder-count="8"><div onMouseEnter="{{a.go}}" onClick="{{a.go}}" style="display: flex; align-items: center; gap: 8px; min-height: 28px"><span class="rot" style="font-size: 13px; line-height: 1.3">{{a.l}}</span><div style="flex-grow: 1; min-width: 0; height: 18px"><div style="width: {{a.w}}; height: 18px; background: #2F6DB5; border-radius: 0 4px 4px 0"></div></div><span style="flex: 0 0 48px; text-align: right; font-size: 13px; font-weight: 700">{{a.v}}</span></div></sc-for>
+<sc-for list="{{des0.funcoes}}" as="a" hint-placeholder-count="8"><div onMouseEnter="{{a.go}}" onClick="{{a.go}}" style="display: flex; align-items: center; gap: 8px; min-height: 28px"><span class="rot" style="font-size: 13px; line-height: 1.3">{{a.l}}</span><div style="flex-grow: 1; min-width: 0; height: 18px"><div style="width: {{a.w}}; height: 18px; background: #4F8F40; border-radius: 0 4px 4px 0"></div></div><span style="flex: 0 0 48px; text-align: right; font-size: 13px; font-weight: 700">{{a.v}}</span></div></sc-for>
 </div>
 <div style="min-height: 20px; font-size: 13px; color: #17233A; line-height: 1.5"><sc-if value="{{des0.hf.on}}" hint-placeholder-val="{{false}}"><b>{{des0.hf.lab}}</b>: {{des0.hf.val}}</sc-if></div>
 </section>
@@ -235,7 +251,7 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 <section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17233A">Progresso no conteúdo</h2><span style="font-size: 13px; color: #4E5868; line-height: 1.5">Parte das pessoas ativas que concluiu cada módulo, até 30/11.</span></div>
 <div onMouseLeave="{{sairHov}}" style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{des0.modulos}}" as="m" hint-placeholder-count="5"><div onMouseEnter="{{m.go}}" onClick="{{m.go}}" style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; gap: 8px; font-size: 13px"><span style="flex-grow: 1">{{m.l}}</span><b>{{m.v}}</b></div><div style="height: 12px; border-radius: 4px; background: #E4EDF8"><div style="width: {{m.w}}; height: 12px; border-radius: 4px; background: #4C82C4"></div></div></div></sc-for>
+<sc-for list="{{des0.modulos}}" as="m" hint-placeholder-count="5"><div onMouseEnter="{{m.go}}" onClick="{{m.go}}" style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; gap: 8px; font-size: 13px"><span style="flex-grow: 1">{{m.l}}</span><b>{{m.v}}</b></div><div style="height: 12px; border-radius: 4px; background: #FBE4E7"><div style="width: {{m.w}}; height: 12px; border-radius: 4px; background: #D9566F"></div></div></div></sc-for>
 </div>
 <div style="min-height: 20px; font-size: 13px; color: #17233A; line-height: 1.5"><sc-if value="{{des0.hp.on}}" hint-placeholder-val="{{false}}"><b>{{des0.hp.lab}}</b>: {{des0.hp.val}}</sc-if></div>
 </section>
@@ -251,7 +267,7 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 
 <section style="background: #FFFFFF; border: 1px solid rgba(23,35,58,0.10); border-radius: 20px; padding: 20px; box-sizing: border-box; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px"><div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #17233A">Horários de maior uso</h2><span style="font-size: 13px; color: #4E5868; line-height: 1.5">Aberturas do app por hora, somando todos os dias. Só totais, ninguém é identificado.</span></div>
-<span style="height: 30px; padding: 0 12px; border-radius: 15px; background: #E4EDF8; color: #1F4E8C; font-size: 13px; font-weight: 700; display: flex; align-items: center">{{des0.usoh.pico}}</span></div>
+<span style="height: 30px; padding: 0 12px; border-radius: 15px; background: #E6F2E1; color: #2E5F25; font-size: 13px; font-weight: 700; display: flex; align-items: center">{{des0.usoh.pico}}</span></div>
 <div onMouseLeave="{{sairHov}}" style="display: flex; flex-direction: column; gap: 4px">
 <div role="img" aria-label="Aberturas do app por hora, das 6h à meia-noite. {{des0.usoh.pico}}" style="display: flex; align-items: flex-end; gap: 4px; height: 170px; border-bottom: 1px solid rgba(23,35,58,0.18)">
 <sc-for list="{{des0.usoh.barras}}" as="b" hint-placeholder-count="18"><div onMouseEnter="{{b.go}}" onClick="{{b.go}}" style="flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center"><div style="width: 100%; max-width: 22px; height: {{b.h}}; background: {{b.cor}}; border-radius: 4px 4px 0 0; box-shadow: 0 0 0 2px {{b.ring}}"></div></div></sc-for>
@@ -854,7 +870,7 @@ input::placeholder,textarea::placeholder{color:#4E5868;opacity:.8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"abrirEm": {"editor": "enum", "options": ["Desempenho do app", "Login do painel"], "default": "Desempenho do app", "section": "Comparar"}, "estrutura": {"editor": "enum", "options": ["A · Menu lateral", "B · Abas no topo", "C · Central de tarefas"], "default": "A · Menu lateral", "section": "Protótipo"}, "semTrocador": {"editor": "boolean", "default": false, "section": "Protótipo"}, "$preview": {"width": 1440, "height": 1000}}'>
 const ICONS={"home": "M4 11l8-7 8 7v9h-5v-6h-6v6H4z", "chart": "M4 20V10M10 20V4M16 20v-7M22 20H2", "mega": "M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12", "trophy": "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4", "shield": "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z", "grid": "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", "story": "M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0M12 8v4l3 2", "spark": "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z", "users": "M5.8 8a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0M3.5 19a5.5 5.5 0 0 1 11 0M14.5 9a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0M15.5 14.2a4.5 4.5 0 0 1 5 4.8", "user": "M8 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M4 21a8 8 0 0 1 16 0", "msg": "M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3V6a1 1 0 0 1 1-1z", "book": "M12 7v13M12 7a3 3 0 0 0-3-3H4v13h5a3 3 0 0 1 3 3M12 7a3 3 0 0 1 3-3h5v13h-5a3 3 0 0 0-3 3", "live": "M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M10.5 12a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0", "ticket": "M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM10 7v10", "type": "M5 6V4h14v2M12 4v16M9 20h6", "bell": "M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0", "key": "M4 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M11 12l9-9M16 7l3 3", "clock": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 7v5l3 2", "water": "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z", "gym": "M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12", "sleep": "M19 14.5A7 7 0 1 1 10 5a5.5 5.5 0 0 0 9 9.5z", "meal": "M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"};
-const RAMP=['#E4EDF8','#B9D0EC','#82ABDC','#4C82C4','#1F4E8C'];
+const RAMP=['#FBE4E7','#F5BFC8','#EB8FA2','#D9566F','#A63D52'];
 const fmt=(n)=>Math.round(n).toLocaleString('pt-BR');
 const pes=(n)=>n<5?'menos de 5':fmt(n);
 function rnd(seed){let t=seed;return ()=>{t+=0x6D2B79F5;let r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return ((r^r>>>14)>>>0)/4294967296;};}
@@ -863,7 +879,7 @@ const LIM=500;
 const D={at:[196,248,301,352,405,458],aulas:[610,820,990,1140,1290,1410],inter:[1900,2480,2950,3300,3720,4120],
   uniq:{1:[458,405],3:[541,352],6:[612,null]}, sem:{1:[74,71],3:[72,66],6:[69,null]},
   pub:[260,340,420,500,580,640],com:[700,950,1200,1420,1650,1830],apo:[480,640,820,980,1120,1250],chk:[0,310,520,700,860,980],den:[1,2,3,4,2,3],
-  lives:[2,3,4,4,4,4],pres:[41,52,63,70,78,86],grav:[120,190,260,310,360,410],vab:[3,8,14,20,26,31],vpr:[2,7,12,18,23,27]};
+  lives:[2,3,4,4,4,4],pres:[41,52,63,70,78,86],grav:[120,190,260,310,360,410],vab:[3,8,14,20,26,31],vpr:[2,7,12,18,23,27],cons:[22,31,38,46,54,63]};
 const PERTXT={1:'em novembro',3:'de setembro a novembro',6:'de junho a novembro'};
 const VSTXT={1:'vs. outubro',3:'vs. junho a agosto',6:''};
 const SEMANAS=(()=>{const r=rnd(11),out=[];const fim=Date.UTC(2026,10,30);for(let i=0;i<26;i++){const d=new Date(fim-(25-i)*7*864e5-6*864e5);out.push({d,v:Math.round(Math.min(82,58+16*(i/25)+(r()-0.5)*6))});}return out;})();
@@ -1030,12 +1046,17 @@ class Component extends DCLogic {
       conv:'140 convites enviados · 118 aceitos (84%) desde o início'};
     const tabela=[['Pessoas ativas',pes(uq)],['Usam toda semana',pctTxt(sm)],['Aulas assistidas',fmt(soma(D.aulas))],['Interações',fmt(soma(D.inter))],['Volta toda semana (média)',vt.media+'%'],['Uso do plano (novembro)',plano.pct]]
       .concat(fn.map(([l,v])=>['Função: '+l,fmt(v)])).concat(MODULOS.map(([l,p])=>['Módulo concluído: '+l,p+'%'])).concat(ida.map(([l,v])=>['Idade '+l,pes(v)]))
-      .concat(USOH.map((v,i)=>['Aberturas '+(6+i)+'h–'+(7+i)+'h',fmt(Math.round(v*fat))])).concat(comunidade.map(x=>[x.l,x.v])).concat(eventos.map(x=>[x.l,x.v])).map(([a,b])=>({a,b}));
-    const resumoMes='Corujinhas em Forma · resumo de novembro de 2026\n'+fmt(D.at[5])+' pessoas ativas (+13% vs. outubro). 74% usaram o app toda semana.\n'+fmt(D.aulas[5])+' aulas assistidas e '+fmt(D.inter[5])+' interações na comunidade.\n'+D.lives[5]+' lives, com média de '+D.pres[5]+' pessoas ao vivo. '+D.vpr[5]+' vagas de desistência preenchidas pelo app.\nUso do plano: '+fmt(D.at[5])+' de '+fmt(LIM)+' pessoas.';
+      .concat([['Consultas marcadas pelo app',fmt(soma(D.cons))],['Vagas de desistência preenchidas',fmt(soma(D.vpr))]]).concat(USOH.map((v,i)=>['Aberturas '+(6+i)+'h–'+(7+i)+'h',fmt(Math.round(v*fat))])).concat(comunidade.map(x=>[x.l,x.v])).concat(eventos.map(x=>[x.l,x.v])).map(([a,b])=>({a,b}));
+    const resumoMes='Corujinhas em Forma · resumo de novembro de 2026\n'+fmt(D.at[5])+' pessoas ativas (+13% vs. outubro). 74% usaram o app toda semana.\n'+fmt(D.aulas[5])+' aulas assistidas e '+fmt(D.inter[5])+' interações na comunidade.\n'+D.lives[5]+' lives, com média de '+D.pres[5]+' pessoas ao vivo. '+D.vpr[5]+' vagas de desistência preenchidas pelo app. '+D.cons[5]+' consultas marcadas pelo app.\nUso do plano: '+fmt(D.at[5])+' de '+fmt(LIM)+' pessoas.';
     const umx=Math.max(...USOH);const top3=USOH.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]).sort((x,y)=>x-y);
-    const usoBar=(pre)=>USOH.map((v,i)=>({h:(v/umx*100).toFixed(1)+'%',cor:top3.includes(i)?'#1F4E8C':'#82ABDC',l:(i%3===0)?(6+i)+'h':'',ring:s.hov&&s.hov.id===pre+i?'#17233A':'transparent',go:ttip(pre+i,(6+i)+'h às '+(7+i)+'h',fmt(Math.round(v*fat))+' aberturas do app',(i+0.5)/USOH.length*100,0)}));
+    const usoBar=(pre)=>USOH.map((v,i)=>({h:(v/umx*100).toFixed(1)+'%',cor:top3.includes(i)?'#35732B':'#A9D09A',l:(i%3===0)?(6+i)+'h':'',ring:s.hov&&s.hov.id===pre+i?'#17233A':'transparent',go:ttip(pre+i,(6+i)+'h às '+(7+i)+'h',fmt(Math.round(v*fat))+' aberturas do app',(i+0.5)/USOH.length*100,0)}));
     const usoh={barras:usoBar('u'),mini:usoBar('y'),pico:'Picos: '+top3.map(i=>(6+i)+'h').join(', ').replace(/, ([^,]*)$/,' e $1'),dica:'Melhor horário para lives e avisos: '+(USOH.indexOf(umx)+6)+'h.',hu:hovOf('u'),hy:hovOf('y')};
-    const des0={manchete,kp,perTxt:PERTXT[n],at,vt,funcoes,modulos,idades,heat,faixas:FAIXAS.map(f=>({f})),usoh,ramp:RAMP.map(c=>({c})),comunidade,eventos,plano,tabela,
+    const ccmx=Math.max(...D.cons),ctot=soma(D.cons);let cres=ctot;
+    const UNI=[['Unidade Shopping do Vale',0.37],['Unidade Horto',0.27],['Unidade Coronel Fabriciano',0.21],['On-line',0]];
+    const cons={kp:[[fmt(ctot),'consultas marcadas pelo app'],[fmt(soma(D.vpr)),'vagas de desistência preenchidas'],[Math.round(soma(D.vpr)/soma(D.vab)*100)+'%','das vagas abertas foram preenchidas']].map(([v,l])=>({v,l})),
+      barras:D.cons.map((v,i)=>({v:fmt(v),l:MESES[i],h:(v/ccmx*100).toFixed(1)+'%',cor:i>=ini?'#D9566F':'#F5BFC8',ring:s.hov&&s.hov.id==='c'+i?'#17233A':'transparent',go:ttip('c'+i,MESN[i],fmt(v)+' consultas marcadas pelo app, '+D.vpr[i]+' delas em vagas de desistência')})),
+      unidades:UNI.map(([u,f],i)=>{const v=i<UNI.length-1?Math.round(ctot*f):cres;cres-=v;return {u,v:pes(v)};}),hc:hovOf('c')};
+    const des0={manchete,kp,perTxt:PERTXT[n],at,vt,funcoes,modulos,idades,heat,faixas:FAIXAS.map(f=>({f})),usoh,cons,ramp:RAMP.map(c=>({c})),comunidade,eventos,plano,tabela,
       verTab:!!s.tab.tudo, tabTxt:s.tab.tudo?'Esconder a tabela':'Ver todos os números em tabela', togTab:this.togTab('tudo'),
       hm:hovOf('m'),hw:hovOf('w'),hf:hovOf('f'),hp:hovOf('p'),hi:hovOf('i'),hh:hovOf('h'),
       periodos:[[1,'Último mês'],[3,'3 meses'],[6,'6 meses']].map(([p,l])=>({l,bg:s.per===p?'#17233A':'#FFFFFF',fg:s.per===p?'#FFFFFF':'#17233A',pick:()=>this.setState({per:p,hov:null})})),
@@ -1282,7 +1303,7 @@ class Component extends DCLogic {
       shellCls:'shell-'+vr, flutuaCls:vr==='a'?'flutua':'flutua flutua-bc', abasB, baixoB, railC, maisGrupos, busca2:s.busca2, onBusca2:(e)=>this.setState({busca2:e.target.value}), achados, temAchados:achados.length>0, semAchados:!!q2&&achados.length===0,
       tarefas, temTarefas:tarefas.length>0, semTarefas:tarefas.length===0, nTarefas:tarefas.length+(tarefas.length===1?' coisa espera':' coisas esperam')+' a equipe',
       avisarVaga:()=>this.setState({area:'vagas',variante:vr,hov:null,menuAb:false,confVaga:false}),
-      mini:[['Pessoas ativas em novembro','458','+13% vs. outubro'],['Usam toda semana','74%','das pessoas ativas'],['Uso do plano','91,6%','458 de 500 pessoas']].map(([t,n,d])=>({t,n,d})),
+      mini:[['Pessoas ativas em novembro','458','+13% vs. outubro'],['Usam toda semana','74%','das pessoas ativas'],['Consultas marcadas pelo app','63','27 em vagas de desistência'],['Uso do plano','91,6%','458 de 500 pessoas']].map(([t,n,d])=>({t,n,d})),
       desafioPct:'78%', usoh, irDesempenho:this.ir('desempenho'), irDesafios:this.ir('desafios')};
     return { v, fd, stp, ms, eq, ct, lv, nt, cm, dp, cd, papel, topoRef:(el)=>{this._topo=el;}, ajudaAb:!!s.ajudaAb, togAjuda:()=>this.setState({ajudaAb:!this.state.ajudaAb}), ajudaTxt:s.ajudaAb?'Fechar ajuda':'Como usar', ajuda:aj.map(t=>({t})), toastDesf:!!s.toastDesf, desfazerToast:()=>{const f=this._desf;this._desf=null;clearTimeout(this._t);this.setState({toast:null,toastDesf:false});if(f)f();}, atualizado:'Números fechados em 30/11, às 23h59. Dezembro entra quando o mês fechar.', login, vg, menuCls, togMenu, menuTxt, logado:!s.auth, deslogado:!!s.auth, menu, titulo:tituloA[0], sub:tituloA[1], is, prox, proxima,
       sair:()=>this.setState({auth:'login',email:'',senha:'',area:null}),
